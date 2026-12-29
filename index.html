@@ -1,1 +1,74 @@
-
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 8 All Guide Offline</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#eef2f7;margin:0;padding:10px;color:#111}
+.hd{background:#004080;color:#fff;padding:15px;border-radius:10px;text-align:center}
+.hd h2{margin:0;font-size:19px}
+.hd p{margin:4px 0 0;font-size:12px}
+#q{width:100%;padding:13px;margin:10px 0;border:2px solid #004080;border-radius:8px;font-size:15px}
+.tabs{display:flex;overflow-x:auto;gap:6px;padding-bottom:8px}
+.tab{background:#fff;border:1px solid #ccc;padding:6px 12px;border-radius:16px;font-size:13px;font-weight:bold;white-space:nowrap;cursor:pointer}
+.tab.act{background:#004080;color:#fff}
+.calc{background:#d4edda;border-left:5px solid #28a745;padding:12px;border-radius:8px;margin-bottom:10px;font-weight:bold;color:#155724}
+.card{background:#fff;padding:13px;border-radius:10px;margin-bottom:10px;border-left:4px solid #004080;box-shadow:0 2px 5px rgba(0,0,0,.08)}
+.tag{background:#e1ecf4;color:#004080;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:bold}
+.qt{font-weight:bold;margin:6px 0;font-size:15px}
+.at{font-size:14px;line-height:1.55;white-space:pre-line;color:#333}
+.btn{background:#e65100;color:#fff;border:none;padding:5px 10px;border-radius:5px;font-size:12px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="hd"><h2>📚 Class 8 All Books Offline Guide</h2><p>সকল বিষয়ের প্রশ্নোত্তর, সূত্র ও ক্যালকুলেটর</p></div>
+<input type="text" id="q" placeholder="প্রশ্ন, অধ্যায় বা অঙ্ক লিখুন (যেমন: 25*12 বা সেট)..." onkeyup="run()">
+<div class="tabs">
+<div class="tab act" onclick="setS('সব',this)">সব বই</div>
+<div class="tab" onclick="setS('গণিত',this)">গণিত</div>
+<div class="tab" onclick="setS('বিজ্ঞান',this)">বিজ্ঞান</div>
+<div class="tab" onclick="setS('BGS',this)">BGS</div>
+<div class="tab" onclick="setS('বাংলা',this)">বাংলা</div>
+<div class="tab" onclick="setS('English',this)">English</div>
+<div class="tab" onclick="setS('ICT',this)">ICT</div>
+<div class="tab" onclick="setS('ধর্ম',this)">ধর্ম</div>
+</div>
+<div id="calc"></div>
+<div id="list"></div>
+<script>
+const db=[
+{s:"গণিত",q:"প্যাটার্ন ও মুনাফার সব সূত্র",a:"• ক্রমিক যোগফল = [(১ম+শেষ)×পদসংখ্যা]÷২\n• ম্যাজিক সংখ্যা: ৩ ক্রম=১৫, ৪ ক্রম=৩৪\n• সরল মুনাফা I = Pnr, মুনাফা-আসল A = P(1+nr)\n• চক্রবৃদ্ধি মূলধন C = P(1+r)ⁿ"},
+{s:"গণিত",q:"পরিমাপ ও বৃত্তের সব সূত্র",a:"• আয়তক্ষেত্র = দৈর্ঘ্য×প্রস্থ, পরিসীমা = ২(দৈর্ঘ্য+প্রস্থ)\n• ত্রিভুজ = ½×ভূমি×উচ্চতা, বর্গ = (বাহু)²\n• বৃত্তের পরিধি = 2πr, ক্ষেত্রফল = πr² (π≈3.1416)\n• ১ একর = ৪৮৪০ বর্গগজ, ১ লিটার পানি = ১ কেজি"},
+{s:"গণিত",q:"বীজগণিতের বর্গ ও ঘনের সূত্র",a:"• (a+b)² = a²+2ab+b², (a-b)² = a²-2ab+b²\n• a²-b² = (a+b)(a-b), 4ab = (a+b)²-(a-b)²\n• (a+b)³ = a³+b³+3ab(a+b), (a-b)³ = a³-b³-3ab(a-b)\n• a³+b³ = (a+b)(a²-ab+b²), a³-b³ = (a-b)(a²+ab+b²)"},
+{s:"গণিত",q:"সেট, পিথাগোরাস ও পরিসংখ্যান",a:"• সংযোগ (A∪B): সব উপাদান, ছেদ (A∩B): কমন উপাদান, উপসেট = 2ⁿ\n• পিথাগোরাস: (অতিভুজ)² = (লম্ব)² + (ভূমি)²\n• পরিসর = (সর্বোচ্চ-সর্বনিম্ন)+১, গড় = সমষ্টি÷সংখ্যা"},
+{s:"বিজ্ঞান",q:"প্রাণিজগতের পর্ব ও কোষ বিভাজন",a:"• পর্ব: পরিফেরা, নিডারিয়া, প্লাটিহেলমিনথেস, নেমাটোডা, অ্যানেলিডা, আর্থ্রোপোডা (বৃহত্তম), মলাস্কা, একাইনোডার্মাটা, কর্ডাটা।\n• কোষ বিভাজন: মাইটোসিস (দেহকোষে), মিয়োসিস (জননকোষে)।\n• ব্যাপন: বেশি থেকে কম ঘনত্বে ছড়ানো; অভিস্রবণ: অর্ধভেদ্য পর্দায় পানি চলাচল।"},
+{s:"বিজ্ঞান",q:"পরমাণু, মহাকর্ষ, বর্তনী ও এসিড-ক্ষার",a:"• পরমাণু: প্রোটন (+), ইলেকট্রন (-), নিউট্রন (০)। সর্বোচ্চ ইলেকট্রন = 2n²।\n• অভিকর্ষজ ত্বরণ g = 9.8 m/s², ওজন W = mg।\n• ওহমের সূত্র: V = IR। এসিড নীল লিটমাসকে লাল করে, ক্ষার লালকে নীল করে।\n• ভিটামিন অভাব: A-রাতকানা, B-বেরিবেরি, C-স্কার্ভি, D-রিকেটস।"},
+{s:"BGS",q:"ঔপনিবেশিক যুগ ও মুক্তিযুদ্ধ",a:"• ১৭৫৭ সালের ২৩ জুন পলাশীর যুদ্ধে নবাব সিরাজউদ্দৌলার পতন।\n• ১৯৫২ সালের ২১ ফেব্রুয়ারি ভাষা আন্দোলন, ১৯৬৬ সালে ৬ দফা।\n• ১৯৭১: ৭ মার্চ ভাষণ, ২৫ মার্চ অপারেশন সার্চলাইট, ২৬ মার্চ স্বাধীনতা ঘোষণা, ১০ এপ্রিল মুজিবনগর সরকার গঠন, ১১টি সেক্টর, ১৬ ডিসেম্বর বিজয়।"},
+{s:"BGS",q:"সংবিধান, প্রত্নতত্ত্ব, দুর্যোগ ও SDG",a:"• সংবিধান কার্যকর: ১৬ ডিসেম্বর ১৯৭২। সরকারের বিভাগ ৩টি: আইন, শাসন ও বিচার।\n• প্রত্নতত্ত্ব: মহাস্থানগড় (বগুড়া), পাহাড়পুর (নওগাঁ), ময়নামতি (কুমিল্লা)।\n• SDG লক্ষ্যমাত্রা ১৭টি (২০৩০ সালের মধ্যে অর্জনীয়)।"},
+{s:"বাংলা",q:"গদ্য ও পদ্যের মূলভাব",a:"• অতিথির স্মৃতি (শরৎচন্দ্র): অসুস্থ কুকুরের প্রতি মমত্ববোধ।\n• ভাব ও কাজ (নজরুল): আবেগ নয়, পরিকল্পনা ও শ্রমে কাজ সফল হয়।\n• পড়ে পাওয়া (বিভূতিভূষণ): কুড়িয়ে পাওয়া বাক্স ফিরিয়ে দিয়ে কিশোরদের সততা।\n• মানবধর্ম (লালন): জাত-ধর্মের চেয়ে মনুষ্যত্বই বড়।"},
+{s:"বাংলা",q:"বাংলা ব্যাকরণ (বর্ণ, সন্ধি, কারক, বাগধারা)",a:"• বর্ণ ৫০টি (স্বর ১১, ব্যঞ্জন ৩৯)। কারক ৬ প্রকার।\n• সন্ধি: বিদ্যা+আলয়=বিদ্যালয়, পরি+ঈক্ষা=পরীক্ষা, উৎ+চারণ=উচ্চারণ।\n• বাগধারা: আকাশ কুসুম (অসম্ভব কল্পনা), ডুমুরের ফুল (অদৃশ্য বস্তু)।"},
+{s:"English",q:"Tense, Voice, Narration & Application",a:"• Tense: Pres Ind (Sub+V1+Obj), Pres Cont (Sub+am/is/are+V-ing), Pres Perf (Sub+have/has+V3), Past Ind (Sub+V2+Obj), Fut Ind (Sub+will+V1).\n• Voice: Obj(Sub) + Aux + V3 + by + Sub(Obj).\n• Application: Date -> The Headmaster -> School -> Subject -> Sir, With due respect... -> Yours obediently."},
+{s:"ICT",q:"নেটওয়ার্ক, টপোলজি, নিরাপত্তা ও Excel",a:"• নেটওয়ার্ক: PAN, LAN, MAN, WAN। টপোলজি: বাস, রিং, স্টার, ট্রি, মেশ।\n• যন্ত্র: হাব, সুইচ, রাউটার, মডেম। ম্যালওয়্যার: ভাইরাস, ওয়ার্ম, ট্রোজান।\n• Excel সূত্র: যোগ =SUM(A1:A5), গড় =AVERAGE(A1:A5)।"},
+{s:"ধর্ম",q:"আকাইদ, যাকাত, হজ ও জীবন-স্বাস্থ্য",a:"• আসমানি কিতাব ১০৪টি (প্রধান ৪টি)। যাকাত: সাড়ে ৭ ভরি সোনা বা সাড়ে ৫২ ভরি রুপা থাকলে ২.৫% ফরজ (খাত ৮টি)। হজের ফরজ ৩টি।\n• স্বাস্থ্য সুরক্ষা: সুষম খাদ্য (৬ উপাদান), ৮ ঘণ্টা ঘুম ও পরিচ্ছন্নতা।"}
+];
+let cur='সব';
+function show(arr){
+  const el=document.getElementById('list'); el.innerHTML='';
+  arr.forEach(x=>{
+    el.innerHTML+=`<div class="card"><span class="tag">${x.s}</span><div class="qt">${x.q}</div><div class="at">${x.a}</div><button class="btn" onclick="spk(\`${x.a.replace(/`/g,'')}\`)">🔊 শুনুন</button></div>`;
+  });
+}
+function setS(s,b){cur=s;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('act'));b.classList.add('act');run();}
+function run(){
+  const v=document.getElementById('q').value.trim(), c=document.getElementById('calc'); c.innerHTML='';
+  if(/^[0-9+\-*/().\s]+$/.test(v)&&/[+\-*/]/.test(v)){try{const r=Function('return('+v+')')();if(!isNaN(r))c.innerHTML=`<div class="calc">🧮 উত্তর: ${v} = ${r}</div>`;}catch(e){}}
+  const low=v.toLowerCase();
+  show(db.filter(x=>(cur==='সব'||x.s===cur)&&(x.q.toLowerCase().includes(low)||x.a.toLowerCase().includes(low)||x.s.toLowerCase().includes(low))));
+}
+function spk(t){if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='bn-BD';speechSynthesis.speak(u);}}
+show(db);
+</script>
+</body>
+</html>
